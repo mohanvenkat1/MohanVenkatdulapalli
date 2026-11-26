@@ -1,0 +1,332 @@
+export const portfolioData = {
+  brand: {
+    systemName: "DRAGON CORE",
+    version: "v2.7.0",
+    environment: "DIGITAL LAB",
+    coreStack: "JAVA / AI / FULL STACK",
+    status: "ONLINE",
+  },
+  developer: {
+    name: "MOHAN VENKAT DULAPALLI",
+    displayName: "Mohan Venkat Dulapalli",
+    shortName: "Mohan Venkat",
+    headline: "ENGINEERING THE FUTURE.",
+    subtitles: [
+      "SOFTWARE DEVELOPER",
+      "AI & MACHINE LEARNING ENTHUSIAST",
+      "FULL STACK DEVELOPER",
+      "TECHNOLOGY EXPLORER",
+    ],
+    heroDescription:
+      "Building intelligent applications, modern digital experiences, and technology-driven solutions.",
+    objective:
+      "An enthusiastic and analytical B.Tech student (Computer Science and Engineering) with skills in Java, Python, and web development. Seeking internships/co-op opportunities to enhance technical expertise and expand professional networks.",
+    location: "Bhimavaram, Andhra Pradesh, India",
+    email: "mohanvenkatdulapalli@gmail.com",
+    phone: "+91 9030669229",
+    github: "https://github.com/mohanvenkat1",
+    linkedin:
+      "https://www.linkedin.com/in/mohanvenkatdulapalli?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    leetcode: "https://leetcode.com/u/MOHAN_VENKAT_1/",
+    codechef: "https://www.codechef.com/users/mohan_venkat",
+  },
+  profileTabs: [
+    {
+      id: "profile",
+      label: "PROFILE",
+      title: "Computer Science Engineering Student & Software Developer",
+      items: [
+        "B.Tech Computer Science & Engineering student at Vishnu Institute of Technology (Class of 2027).",
+        "Passionate about building scalable full-stack web applications and AI-powered software systems.",
+        "Active technical mentor and hackathon participant focused on solving real-world engineering problems.",
+      ],
+    },
+    {
+      id: "education",
+      label: "EDUCATION",
+      title: "Academic Benchmarks",
+      items: [
+        "B.Tech in Computer Science & Engineering — Vishnu Institute of Technology, Bhimavaram (Expected 2027) | CGPA: 8.910/10",
+        "Intermediate (MPC) — Sasi Junior College, Tadepalligudem (2021 – 2023) | Percentage: 95.8%",
+      ],
+    },
+    {
+      id: "interests",
+      label: "INTERESTS",
+      title: "Core Technical Interests",
+      items: [
+        "Artificial Intelligence & Machine Learning applications",
+        "Full-Stack Web Engineering (MERN Stack & REST APIs)",
+        "Cloud-Native Model Deployment (AWS SageMaker & Lambda)",
+        "Data Structures, Algorithms & Problem Solving",
+      ],
+    },
+    {
+      id: "focus",
+      label: "DEVELOPMENT FOCUS",
+      title: "Engineering Methodology",
+      items: [
+        "Designing responsive, accessible, and high-performance user interfaces with React & Tailwind CSS.",
+        "Building structured backend APIs with Node.js, Express.js, MongoDB, and SQL.",
+        "Developing and evaluating supervised/unsupervised ML models in Python.",
+      ],
+    },
+    {
+      id: "goals",
+      label: "CAREER GOALS",
+      title: "Mission Trajectory",
+      items: [
+        "Seeking software engineering and AI/ML internships or co-op opportunities.",
+        "Collaborating on impactful, production-grade intelligent systems.",
+        "Continuously advancing expertise in software architecture and applied AI.",
+      ],
+    },
+  ],
+  education: [
+    {
+      degree: "B.Tech in Computer Science & Engineering",
+      institution: "Vishnu Institute of Technology",
+      location: "Bhimavaram, AP, India",
+      duration: "Expected 2027",
+      details: "CGPA: 8.910/10",
+    },
+    {
+      degree: "Intermediate (MPC)",
+      institution: "Sasi Junior College",
+      location: "Tadepalligudem, AP, India",
+      duration: "2021 – 2023",
+      details: "Percentage: 95.8%",
+    },
+  ],
+  skills: {
+    programming: {
+      label: "PROGRAMMING",
+      accent: "#00f5ff",
+      items: [
+        { name: "Java", tag: "Core Language" },
+        { name: "Python", tag: "AI & Scripting" },
+        { name: "C", tag: "Systems & DSA" },
+        { name: "JavaScript", tag: "Web & Runtime" },
+      ],
+    },
+    web: {
+      label: "WEB DEVELOPMENT",
+      accent: "#38bdf8",
+      items: [
+        { name: "React", tag: "UI Architecture" },
+        { name: "Node.js", tag: "Backend Runtime" },
+        { name: "Express.js", tag: "REST APIs" },
+        { name: "HTML", tag: "Semantic Markup" },
+        { name: "CSS", tag: "Modern Styling" },
+      ],
+    },
+    database: {
+      label: "DATABASE",
+      accent: "#818cf8",
+      items: [
+        { name: "MongoDB", tag: "NoSQL Document Store" },
+        { name: "SQL", tag: "Relational Queries" },
+        { name: "Firebase", tag: "Realtime & Auth" },
+      ],
+    },
+    ai: {
+      label: "AI & MACHINE LEARNING",
+      accent: "#e11d48",
+      items: [
+        { name: "Machine Learning", tag: "Supervised & Unsupervised" },
+        { name: "AI Applications", tag: "Applied Intelligence" },
+        { name: "Data Processing", tag: "Analysis & Pipelines" },
+      ],
+    },
+    tools: {
+      label: "TOOLS",
+      accent: "#a855f7",
+      items: [
+        { name: "Git", tag: "Version Control" },
+        { name: "GitHub", tag: "Code Collaboration" },
+        { name: "VS Code", tag: "Primary IDE" },
+        { name: "Google Colab", tag: "Cloud Notebooks" },
+      ],
+    },
+  },
+  experience: [
+    {
+      id: "mission-02",
+      code: "MISSION_02",
+      role: "Full Stack Development Intern (MERN)",
+      company: "SmartBridge Educational Services Pvt. Ltd. | APSCHE",
+      duration: "Oct 2025 – Mar 2026",
+      category: "FULL STACK ENGINEERING",
+      accent: "#00f5ff",
+      tags: ["MongoDB", "Express.js", "React", "Node.js", "REST APIs"],
+      responsibilities: [
+        "Developed full-stack web applications using MongoDB, Express.js, React, and Node.js.",
+        "Built and integrated REST APIs and gained experience in frontend-backend integration and deployment.",
+      ],
+    },
+    {
+      id: "mission-01",
+      code: "MISSION_01",
+      role: "AI-ML Virtual Intern",
+      company: "EduSkills & AICTE | AWS Academy",
+      duration: "Apr 2025 – Jun 2025",
+      category: "ARTIFICIAL INTELLIGENCE & CLOUD",
+      accent: "#e11d48",
+      tags: ["AWS SageMaker", "AWS Lambda", "Python", "Jupyter Notebooks", "Machine Learning"],
+      responsibilities: [
+        "Completed a 10-week internship building and evaluating supervised and unsupervised models.",
+        "Utilized AWS SageMaker, Lambda, and Jupyter Notebooks to develop and deploy cloud-based solutions.",
+      ],
+    },
+  ],
+  projects: [
+    {
+      id: "newstech",
+      code: "ARTIFACT // 01",
+      title: "NewsTech",
+      subtitle: "Multilingual & Real-Time Technology News Platform",
+      category: "WEB PLATFORM",
+      description:
+        "A real-time tech news aggregation platform featuring secure user authentication, article saving, and custom categorization. Developed to deliver seamless global tech updates with responsive UI navigation.",
+      details:
+        "Integrates NewsAPI and RESTful endpoints to surface categorized global technology coverage with user-focused reading workflows and saved article management.",
+      tags: ["HTML", "CSS", "JavaScript", "REST APIs", "NewsAPI"],
+      github: "https://github.com/mohanvenkat1/-NewsTech-401-GroupProject",
+      live: "https://newstech-401-groupproject-8.onrender.com/index.html",
+      accent: "#00f5ff",
+      featured: true,
+    },
+    {
+      id: "studyai",
+      code: "ARTIFACT // 02",
+      title: "StudyAI",
+      subtitle: "AI-Powered Study & Learning Application",
+      category: "AI APPLICATION",
+      description:
+        "An AI-powered study and learning application designed to assist students with structured learning workflows, concept exploration, and intelligent study support.",
+      details:
+        "Built to streamline academic preparation by combining intuitive web interfaces with AI-assisted study workflows.",
+      tags: ["AI", "Python", "Web Development", "UI/UX"],
+      github: "https://github.com/mohanvenkat1",
+      live: null,
+      accent: "#a855f7",
+      featured: true,
+    },
+    {
+      id: "travelease",
+      code: "ARTIFACT // 03",
+      title: "TravelEase",
+      subtitle: "Student Travel Booking Concept",
+      category: "FULL STACK CONCEPT",
+      description:
+        "A student-focused travel booking concept crafted to simplify route discovery, trip planning, and accessible booking experiences.",
+      details:
+        "Focused on clean user flows, clear itinerary presentation, and responsive multi-device usability for student travelers.",
+      tags: ["JavaScript", "HTML", "CSS", "UI Design"],
+      github: "https://github.com/mohanvenkat1",
+      live: null,
+      accent: "#38bdf8",
+      featured: false,
+    },
+    {
+      id: "student-chatbot",
+      code: "ARTIFACT // 04",
+      title: "Student Chatbot",
+      subtitle: "AI-Powered Campus Information Assistant",
+      category: "AI ASSISTANT",
+      description:
+        "An AI-powered campus information assistant built to help students quickly retrieve academic, campus, and general institutional guidance.",
+      details:
+        "Provides conversational query handling for common student and campus information needs in an accessible interface.",
+      tags: ["AI", "NLP", "Python", "Chatbot"],
+      github: "https://github.com/mohanvenkat1",
+      live: null,
+      accent: "#e11d48",
+      featured: false,
+    },
+    {
+      id: "aws-model-deployer",
+      code: "ARTIFACT // 05",
+      title: "AWS Cloud Model Deployer",
+      subtitle: "Cloud-Native ML Inference Utility",
+      category: "CLOUD / ML",
+      description:
+        "A lightweight cloud-native utility to automate AWS SageMaker and Lambda deployments of machine learning models for low-latency inferencing.",
+      details:
+        "Streamlines packaging and deploying trained models into serverless AWS inference pipelines using Boto3 and SageMaker.",
+      tags: ["AWS Lambda", "SageMaker", "Python", "Boto3"],
+      github: "https://github.com/mohanvenkat1",
+      live: null,
+      accent: "#818cf8",
+      featured: false,
+    },
+    {
+      id: "dragon-core-portfolio",
+      code: "ARTIFACT // 06",
+      title: "Dragon Core Portfolio",
+      subtitle: "Interactive 3D AI Portfolio System",
+      category: "3D WEB / REACT",
+      description:
+        "A futuristic 3D AI portfolio powered by Three.js, React, and Framer Motion, featuring a procedural cybernetic dragon, interactive terminal, and Dragon AI assistant.",
+      details:
+        "Engineered with adaptive WebGL rendering, graceful fallback architecture, holographic UI panels, and full keyboard accessibility.",
+      tags: ["React", "Three.js", "Tailwind CSS", "Framer Motion"],
+      github: "https://github.com/mohanvenkat1",
+      live: null,
+      accent: "#00f5ff",
+      featured: false,
+    },
+  ],
+  certifications: [
+    { name: "Salesforce Certified Agentforce Specialist", issuer: "Salesforce", image: "cert-salesforce-agentforce.png", category: "AI & Cloud" },
+    { name: "AWS Academy Graduate – AI/ML", issuer: "AWS Academy", image: "cert-aws-internship.png", category: "AI / ML" },
+    { name: "Prompt Design in Vertex AI", issuer: "Google", image: null, category: "Generative AI" },
+    { name: "Kaggle – Data Visualization", issuer: "Kaggle", image: "cert-kaggle-datavis.png", category: "Data Science" },
+    { name: "GenAI Powered Data Analytics", issuer: "Tata | Forage", image: "cert-tata-forage.png", category: "Analytics" },
+    { name: "Google Student Ambassador Program", issuer: "Google", image: "cert-google-ambassador.png", category: "Leadership" },
+    { name: "NPTEL – The Joy of Computing Using Python", issuer: "NPTEL", image: null, category: "Programming" },
+    { name: "Programming in C", issuer: "Certification", image: null, category: "Programming" },
+    { name: "Programming in Java", issuer: "Certification", image: null, category: "Programming" },
+    { name: "MongoDB Developer's Toolkit", issuer: "GeeksforGeeks", image: "cert-mongodb-gfg.png", category: "Database" },
+    { name: "IBM SkillsBuild – AI Literacy", issuer: "IBM", image: null, category: "AI Literacy" },
+    { name: "Mpower COPE – Mental Health Awareness", issuer: "Mpower", image: "cert-mpower.png", category: "Community" },
+  ],
+  activities: [
+    {
+      title: "SIH 2024",
+      category: "Hackathon",
+      desc: "Smart India Hackathon — Team-based real-world problem solving.",
+      image: null,
+    },
+    {
+      title: "GDG Hackathon",
+      category: "Hackathon",
+      desc: "Top 10 among 70 teams at Google Developer Group Hackathon.",
+      image: null,
+    },
+    {
+      title: "Docathon 2024",
+      category: "Research",
+      desc: "Research and publication-focused hackathon.",
+      image: "cert-docathon.png",
+    },
+    {
+      title: "Student Co-Champ, Vishnu Student Success Center",
+      category: "Leadership",
+      desc: "Organized technical and cultural events.",
+      image: "cert-cochamp.png",
+    },
+    {
+      title: "ISTE Member (2025–2028)",
+      category: "Mentoring",
+      desc: "Technical Mentor — guided 40+ teams in hackathon.",
+      image: "cert-iste.png",
+    },
+    {
+      title: "Google Student Ambassador",
+      category: "Leadership",
+      desc: "Promoted technology initiatives and developer programs.",
+      image: "cert-google-ambassador.png",
+    },
+  ],
+};

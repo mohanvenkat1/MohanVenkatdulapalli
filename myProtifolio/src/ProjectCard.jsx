@@ -1,192 +1,203 @@
-import React, { useState } from 'react';
+import { useState, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useMotionTemplate } from 'framer-motion';
+import { Github, ExternalLink, Code2 } from 'lucide-react';
 
-export const ProjectCard = ({ title, description, tags, github, live, image }) => {
+export const ProjectCard = ({ title, description, tags, github, live, featured = false }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const cardRef = useRef(null);
 
-  // Motion values for mouse coordinates (glow) and card rotations (3D tilt)
   const x = useMotionValue(-500);
   const y = useMotionValue(-500);
-  
   const rotateX = useMotionValue(0);
   const rotateY = useMotionValue(0);
 
-  // Springs for smooth responsive movement (Professional, weighted feel)
-  const springConfig = { stiffness: 100, damping: 22 };
+  const springConfig = { stiffness: 120, damping: 25 };
   const rotateXSpring = useSpring(rotateX, springConfig);
   const rotateYSpring = useSpring(rotateY, springConfig);
 
-  const handleMouseMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-    
-    const mouseX = event.clientX - rect.left;
-    const mouseY = event.clientY - rect.top;
-    
+  const handleMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
     x.set(mouseX);
     y.set(mouseY);
-
-    // Calculate rotation limits (-6deg to 6deg) for a professional subtle feel
-    const rotX = -((mouseY - height / 2) / (height / 2)) * 6;
-    const rotY = ((mouseX - width / 2) / (width / 2)) * 6;
-
+    const rotX = -((mouseY - rect.height / 2) / (rect.height / 2)) * 7;
+    const rotY = ((mouseX - rect.width / 2) / (rect.width / 2)) * 7;
     rotateX.set(rotX);
     rotateY.set(rotY);
-  };
-
-  const handleMouseEnter = () => {
-    setIsHovered(true);
   };
 
   const handleMouseLeave = () => {
     setIsHovered(false);
     rotateX.set(0);
     rotateY.set(0);
-    // Put glow off-screen
     x.set(-500);
     y.set(-500);
   };
 
+  const glowBg = useMotionTemplate`radial-gradient(circle 250px at ${x}px ${y}px, rgba(0, 245, 255, 0.12), rgba(124, 58, 237, 0.06), transparent 70%)`;
+
   const cardVariants = {
     hidden: { opacity: 0, y: 50 },
-    show: { 
-      opacity: 1, 
+    show: {
+      opacity: 1,
       y: 0,
-      transition: {
-        type: 'spring',
-        stiffness: 100,
-        damping: 15
-      }
+      transition: { type: 'spring', stiffness: 80, damping: 15 }
     }
   };
-
-  const floatTransition = {
-    y: {
-      repeat: Infinity,
-      repeatType: 'mirror',
-      duration: 3 + Math.random(),
-      ease: 'easeInOut',
-    }
-  };
-
-  const glowBg = useMotionTemplate`radial-gradient(circle 220px at ${x}px ${y}px, rgba(6, 182, 212, 0.25), rgba(139, 92, 246, 0.05), transparent)`;
 
   return (
     <div className="perspective-1000 w-full h-full">
       <motion.div
+        ref={cardRef}
         variants={cardVariants}
         onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
+        onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={handleMouseLeave}
         style={{
           rotateX: rotateXSpring,
           rotateY: rotateYSpring,
-          transformStyle: "preserve-3d",
+          transformStyle: 'preserve-3d',
         }}
-        whileHover={{ 
-          scale: 1.05,
-          z: 30,
-        }}
-        className="relative flex flex-col justify-between h-full p-6 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-md text-white shadow-xl overflow-hidden transition-all duration-300 group cursor-pointer"
+        whileHover={{ scale: 1.03, z: 20 }}
+        className="relative flex flex-col h-full rounded-2xl overflow-hidden group cursor-pointer"
       >
-        {/* Glow Border effect */}
-        <div className="absolute -inset-px bg-gradient-to-tr from-cyan-500 to-purple-600 rounded-2xl opacity-0 group-hover:opacity-20 transition-opacity duration-500 blur-sm pointer-events-none" />
-        
-        {/* Reactive Radial Glow following mouse pointer */}
-        <motion.div 
-          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+        {/* Glass base */}
+        <div
+          className="absolute inset-0 rounded-2xl"
+          style={{
+            background: 'rgba(8, 11, 20, 0.7)',
+            backdropFilter: 'blur(20px)',
+            border: '1px solid rgba(0, 245, 255, 0.12)',
+            transition: 'border-color 0.3s ease',
+          }}
+        />
+
+        {/* Hover border glow */}
+        <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+          style={{ boxShadow: '0 0 30px rgba(0, 245, 255, 0.08), inset 0 0 30px rgba(0, 245, 255, 0.03)', border: '1px solid rgba(0, 245, 255, 0.3)' }} />
+
+        {/* Mouse-reactive radial glow */}
+        <motion.div
+          className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none rounded-2xl overflow-hidden"
           style={{ background: glowBg }}
         />
 
-        {/* Floating wrapper that centers when hovered */}
-        <motion.div
-          animate={isHovered ? { y: 0 } : { y: [-8, 8] }}
-          transition={isHovered ? { type: 'spring', stiffness: 100, damping: 15 } : floatTransition}
-          style={{ transformStyle: "preserve-3d" }}
-          className="flex flex-col h-full z-10"
-        >
-          {/* Card Image Wrapper with 3D Pop Out */}
-          <div 
-            style={{ transform: "translateZ(30px)" }}
-            className="relative w-full h-44 mb-5 rounded-xl overflow-hidden bg-slate-900/40 border border-white/10 flex items-center justify-center transition-colors duration-300 group-hover:border-cyan-500/30"
-          >
-            {image ? (
-              <img src={image} alt={title} className="w-full h-full object-cover" />
-            ) : (
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/20 via-purple-500/15 to-cyan-500/20 flex items-center justify-center">
-                <div className="absolute w-24 h-24 rounded-full bg-cyan-500/5 blur-xl group-hover:bg-cyan-500/15 transition-all duration-500" />
-                <svg className="w-12 h-12 text-white/30 group-hover:text-cyan-400/50 group-hover:scale-110 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                </svg>
+        {/* Scan line on hover */}
+        <div className="absolute inset-0 overflow-hidden rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <motion.div
+            className="absolute left-0 right-0 h-px"
+            style={{ background: 'linear-gradient(to right, transparent, rgba(0,245,255,0.5), transparent)' }}
+            animate={isHovered ? { top: ['0%', '100%'] } : { top: '0%' }}
+            transition={{ duration: 2, repeat: Infinity, ease: 'linear', repeatDelay: 0.5 }}
+          />
+        </div>
+
+        {/* Featured indicator */}
+        {featured && (
+          <div className="absolute top-4 right-4 z-20">
+            <span className="text-[10px] font-mono tracking-widest uppercase px-2.5 py-1 rounded-full"
+              style={{ background: 'rgba(0,245,255,0.1)', border: '1px solid rgba(0,245,255,0.3)', color: '#00f5ff' }}>
+              Featured
+            </span>
+          </div>
+        )}
+
+        {/* Content */}
+        <div className="relative z-10 flex flex-col h-full p-6" style={{ transformStyle: 'preserve-3d' }}>
+
+          {/* Top: Icon + header area */}
+          <div style={{ transform: 'translateZ(20px)' }}>
+            {/* Visual header */}
+            <div className="relative w-full h-40 mb-5 rounded-xl overflow-hidden flex items-center justify-center"
+              style={{ background: 'rgba(0,245,255,0.03)', border: '1px solid rgba(0,245,255,0.08)' }}>
+              <div className="absolute inset-0"
+                style={{ background: 'linear-gradient(135deg, rgba(0,245,255,0.05) 0%, rgba(124,58,237,0.08) 50%, rgba(168,85,247,0.05) 100%)' }} />
+              {/* Circuit decoration */}
+              <svg className="absolute inset-0 w-full h-full opacity-20" viewBox="0 0 300 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M20 80 H80 V30 H120 V80 H180 V50 H220 V80 H280" stroke="#00f5ff" strokeWidth="0.8" strokeDasharray="4 4" />
+                <path d="M20 110 H60 V130 H140 V110 H200 V140 H260 V110" stroke="#7c3aed" strokeWidth="0.8" strokeDasharray="4 4" />
+                <circle cx="80" cy="80" r="3" fill="#00f5ff" fillOpacity="0.6" />
+                <circle cx="120" cy="30" r="2" fill="#00f5ff" fillOpacity="0.4" />
+                <circle cx="180" cy="80" r="3" fill="#7c3aed" fillOpacity="0.6" />
+                <circle cx="220" cy="50" r="2" fill="#a855f7" fillOpacity="0.4" />
+                <circle cx="60" cy="110" r="3" fill="#7c3aed" fillOpacity="0.6" />
+                <circle cx="200" cy="110" r="2" fill="#00f5ff" fillOpacity="0.4" />
+              </svg>
+              <div className="relative z-10 flex items-center justify-center">
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-500 group-hover:scale-110"
+                  style={{ background: 'rgba(0,245,255,0.08)', border: '1px solid rgba(0,245,255,0.2)' }}>
+                  <Code2 className="w-7 h-7" style={{ color: '#00f5ff' }} />
+                </div>
               </div>
-            )}
-            <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full text-xs font-semibold bg-black/40 backdrop-blur-sm border border-white/10 text-cyan-300 tracking-wide">
-              Project
+              {/* Corner decorations */}
+              <div className="absolute top-2 left-2 w-3 h-3 border-t border-l" style={{ borderColor: 'rgba(0,245,255,0.4)' }} />
+              <div className="absolute top-2 right-2 w-3 h-3 border-t border-r" style={{ borderColor: 'rgba(0,245,255,0.4)' }} />
+              <div className="absolute bottom-2 left-2 w-3 h-3 border-b border-l" style={{ borderColor: 'rgba(124,58,237,0.4)' }} />
+              <div className="absolute bottom-2 right-2 w-3 h-3 border-b border-r" style={{ borderColor: 'rgba(124,58,237,0.4)' }} />
             </div>
           </div>
 
-          {/* Title with 3D Pop Out */}
-          <h3 
-            style={{ transform: "translateZ(45px)" }}
-            className="text-xl font-bold mb-2.5 tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-300 bg-clip-text text-transparent group-hover:from-cyan-300 group-hover:to-purple-300 transition-all duration-300"
-          >
-            {title}
+          {/* Title */}
+          <h3 style={{ transform: 'translateZ(30px)' }}
+            className="text-lg font-bold mb-3 tracking-tight transition-all duration-300"
+            style2={{ transformStyle: 'preserve-3d' }}>
+            <span className="group-hover:text-transparent group-hover:bg-clip-text"
+              style={{ color: '#f1f5f9' }}>
+              <span
+                className="bg-gradient-to-r from-cyan-300 via-blue-300 to-violet-400 bg-clip-text"
+                style={{ WebkitTextFillColor: isHovered ? 'transparent' : '#f1f5f9', transition: 'all 0.3s' }}>
+                {title}
+              </span>
+            </span>
           </h3>
-          
+
           {/* Description */}
-          <p 
-            style={{ transform: "translateZ(20px)" }}
-            className="text-slate-300 text-sm mb-5 flex-grow leading-relaxed"
-          >
-            {description}
+          <p style={{ transform: 'translateZ(15px)' }}
+            className="text-sm leading-relaxed flex-grow mb-5"
+            style2={{ color: '#94a3b8' }}>
+            <span style={{ color: '#94a3b8' }}>{description}</span>
           </p>
 
           {/* Tags */}
-          <div 
-            style={{ transform: "translateZ(25px)" }}
-            className="flex flex-wrap gap-2 mb-6"
-          >
+          <div style={{ transform: 'translateZ(20px)' }} className="flex flex-wrap gap-2 mb-5">
             {tags.map((tag) => (
-              <span key={tag} className="text-xs px-2.5 py-1 rounded-md bg-white/5 border border-white/10 text-slate-300 font-medium group-hover:border-cyan-500/20 group-hover:text-cyan-300 transition-colors duration-300">
+              <span key={tag}
+                className="text-xs px-2.5 py-1 rounded-md font-mono transition-all duration-300 group-hover:border-cyan-500/30"
+                style={{ background: 'rgba(0,245,255,0.05)', border: '1px solid rgba(0,245,255,0.12)', color: '#7dd3fc', letterSpacing: '0.03em' }}>
                 {tag}
               </span>
             ))}
           </div>
 
-          {/* Links with 3D Pop Out */}
-          <div 
-            style={{ transform: "translateZ(35px)" }}
-            className="flex items-center gap-4 mt-auto"
-          >
-            {github && (
-              <a
-                href={github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm text-slate-300 hover:text-white transition-colors duration-200"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
-                </svg>
-                GitHub
-              </a>
-            )}
-            {live && (
-              <a
-                href={live}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 text-sm text-cyan-400 hover:text-cyan-300 transition-colors duration-200 font-medium"
-              >
-                Live Demo
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-              </a>
-            )}
+          {/* Links */}
+          <div style={{ transform: 'translateZ(25px)' }} className="flex items-center gap-4 mt-auto pt-4"
+            style2={{ borderTop: '1px solid rgba(0,245,255,0.08)' }}>
+            <div style={{ borderTop: '1px solid rgba(0,245,255,0.08)', paddingTop: '12px', width: '100%', display: 'flex', gap: '16px' }}>
+              {github && github !== '#' && (
+                <a href={github} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-sm font-medium transition-all duration-300 hover:text-cyan-300"
+                  style={{ color: '#94a3b8' }}
+                  onClick={(e) => e.stopPropagation()}>
+                  <Github className="w-4 h-4" />
+                  <span>Source</span>
+                </a>
+              )}
+              {live && live !== '#' && (
+                <a href={live} target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 text-sm font-semibold transition-all duration-300"
+                  style={{ color: '#00f5ff' }}
+                  onClick={(e) => e.stopPropagation()}>
+                  <ExternalLink className="w-4 h-4" />
+                  <span>Live Demo</span>
+                </a>
+              )}
+              {(!live || live === '#') && (!github || github === '#') && (
+                <span className="text-xs font-mono" style={{ color: '#475569' }}>Private Repository</span>
+              )}
+            </div>
           </div>
-        </motion.div>
+        </div>
       </motion.div>
     </div>
   );

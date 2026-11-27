@@ -9,4 +9,7 @@ export default defineConfig({
     tailwindcss(),
   ],
   base: './',
+  preview: {
+    allowedHosts: ['mohanvenkatdulapalli.onrender.com', '.onrender.com'],
+  },
 })
